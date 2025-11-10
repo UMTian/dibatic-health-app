@@ -1,0 +1,167 @@
+:root{
+    /* Palette */
+    --primary: #4CAF50;
+    --secondary: #5AC8FA;
+    --accent: #FF6F61;
+    --bg: #F9FAFB;
+    --text: #1E1E1E;
+    --muted: #6B7280;
+    --success: #A7F3D0;
+    --warning: #FBBF24;
+    --danger: #EF4444;
+    --disabled: #D1D5DB;
+  
+    /* Typography */
+    --display: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --primary-font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto;
+    --secondary-font: "Nunito Sans", system-ui, -apple-system;
+  
+    --radius-card: 20px;
+    --radius-btn: 14px;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  }
+  
+  /* Basic reset */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--primary-font);
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+    padding-bottom:70px; /* for footer nav */
+  }
+  
+  /* Topbar */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.6), transparent);
+    gap:12px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    backdrop-filter: blur(6px);
+  }
+  .brand{display:flex;gap:10px;align-items:center}
+  .logo{width:44px;height:44px;border-radius:12px;box-shadow:var(--shadow)}
+  .app-title .title{font-weight:700}
+  .app-title .tag{font-size:12px;color:var(--muted)}
+  
+  /* Top controls */
+  .top-controls{display:flex;gap:8px;align-items:center}
+  .icon-btn{background:transparent;border:none;padding:8px;border-radius:12px;cursor:pointer}
+  .icon-btn:focus{outline:2px solid rgba(90,200,250,0.25)}
+  .mode-switcher select{padding:6px;border-radius:12px;border:1px solid var(--disabled);background:white}
+  
+  /* Main layout */
+  main{max-width:980px;margin:12px auto;padding:0 12px}
+  
+  /* Hero */
+  .hero{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+    background: linear-gradient(135deg, rgba(76,175,80,0.08), rgba(90,200,250,0.04));
+    padding:16px;border-radius:18px;
+    box-shadow:var(--shadow);
+    margin-bottom:12px;
+  }
+  .display{font-family:var(--display);font-size:22px;margin:0}
+  .subtitle{color:var(--muted);margin-top:6px}
+  .health-ring{width:120px;height:120px;position:relative}
+  .ring-bg{fill:transparent;stroke:#efe;stroke-width:12;stroke-opacity:0.35}
+  .ring-progress{fill:transparent;stroke:var(--primary);stroke-width:12;stroke-linecap:round;transform-origin:center;transform:rotate(-90deg)}
+  .ring-text{font-family:Inter, sans-serif;font-weight:700;fill:var(--text);font-size:28px}
+  
+  /* Ask AI button */
+  .ask-ai{background:linear-gradient(135deg,var(--primary),var(--secondary));border:none;color:white;padding:12px;border-radius:999px;box-shadow:0 8px 18px rgba(76,175,80,0.18);cursor:pointer;margin-top:10px}
+  .mic-glow{display:inline-block;font-size:22px;animation:micPulse 2s infinite}
+  @keyframes micPulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+  
+  /* Quick actions */
+  .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .tile{background:var(--glass);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.6);cursor:pointer}
+  .tile .tile-ico{font-size:24px}
+  .tile .tile-text{margin-top:6px;font-size:13px;color:var(--muted)}
+  .tile.danger{background:linear-gradient(135deg,var(--accent),var(--danger));color:white}
+  
+  /* Recent updates scroll */
+  .recent-updates .section-title{font-size:14px;margin:6px 0;color:var(--muted)}
+  .scroll-cards{display:flex;gap:8px;overflow-x:auto;padding:8px 4px}
+  .update-card{min-width:160px;padding:12px;border-radius:14px;background:white;box-shadow:var(--shadow);flex:0 0 auto}
+  
+  /* Footer nav */
+  .footer-nav{
+    position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:space-around;padding:10px;background:linear-gradient(0deg, rgba(255,255,255,0.98), rgba(255,255,255,0.85));
+    border-top:1px solid rgba(0,0,0,0.04);backdrop-filter:blur(6px);
+  }
+  .nav-btn{background:transparent;border:none;padding:8px;border-radius:10px;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+  .nav-btn span{font-size:11px}
+  .nav-btn.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;padding:8px 12px;border-radius:16px}
+  
+  /* Assistant chat */
+  .screen{display:block}
+  .screen:not(.active){display:none}
+  .assistant-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .chat-area{height:48vh;overflow:auto;padding:12px;border-radius:14px;background:rgba(255,255,255,0.6);box-shadow:var(--shadow)}
+  .msg{max-width:80%;padding:10px;border-radius:12px;margin-bottom:8px}
+  .msg.ai{background:linear-gradient(135deg,var(--secondary),#c7f3ff);align-self:flex-start}
+  .msg.user{background:#eee;align-self:flex-end}
+  .chat-controls{display:flex;gap:8px;margin-top:8px}
+  .voice-btn{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none;padding:10px;border-radius:14px;cursor:pointer}
+  #chatInput{flex:1;padding:10px;border-radius:12px;border:1px solid var(--disabled)}
+  
+  /* Doctor portal */
+  .doctor-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .doc-profile{display:flex;gap:10px;align-items:center}
+  .avatar{width:64px;height:64px;border-radius:12px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-size:28px}
+  .big-btn{padding:10px 14px;border-radius:14px;border:none;background:var(--primary);color:white}
+  .big-btn.outline{background:transparent;border:1px solid var(--primary);color:var(--primary)}
+  
+  .doctor-tabs{display:flex;gap:8px;margin-top:12px}
+  .tab{padding:8px 10px;border-radius:10px;background:transparent;border:none;cursor:pointer}
+  .tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white}
+  
+  /* Charts canvas */
+  .chart{width:100%;max-width:100%;border-radius:12px;background:white;box-shadow:var(--shadow);display:block;margin:12px 0}
+  
+  /* Emergency */
+  .emergency-area{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--danger));color:white}
+  .sos-wrap{position:relative}
+  .sos-btn{width:140px;height:140px;border-radius:999px;border:none;font-size:28px;background:linear-gradient(135deg,#FF6F61,#EF4444);color:white;box-shadow:0 8px 30px rgba(239,68,68,0.28);cursor:pointer;transform:translateZ(0)}
+  .pulse{position:absolute;inset: -18px; border-radius:999px; box-shadow:0 0 40px rgba(255,99,71,0.2); animation: pulseRed 2s infinite}
+  @keyframes pulseRed{0%{transform:scale(1);opacity:0.6}50%{transform:scale(1.08);opacity:0.2}100%{transform:scale(1);opacity:0.6}}
+  .emergency-info{width:100%;text-align:center;color:white}
+  .contact{display:inline-block;margin:6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);color:white}
+  
+  /* Meal analyzer */
+  .meal-controls{display:flex;gap:12px;align-items:center}
+  .camera-btn{background:linear-gradient(135deg,var(--secondary),#bfefff);padding:10px;border-radius:12px;border:none;cursor:pointer}
+  .meal-result{margin-top:12px;background:white;padding:12px;border-radius:16px;box-shadow:var(--shadow)}
+  .meal-result img{max-width:100%;border-radius:12px;display:block;margin-bottom:8px}
+  .nut-row{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+  .bar{width:60%;height:12px;background:#f1f5f9;border-radius:10px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:10px}
+  
+  /* Utility */
+  .section-title{font-weight:600}
+  .small-btn{padding:8px 10px;border-radius:10px;border:none;background:#fff;box-shadow:var(--shadow);cursor:pointer}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  
+  /* Responsiveness */
+  @media(min-width:900px){
+    main{display:grid;grid-template-columns: 1fr 360px;gap:16px}
+    .footer-nav{display:none}
+    .topbar{padding:18px}
+    .hero{align-items:center}
+    .quick-actions{grid-template-columns:repeat(2,1fr)}
+  }
+  

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Universal Health Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Universal Health Companion — compassionate health UI (Simple / Family / Pro modes)" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <!-- Logo: heart + stethoscope simple SVG -->
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#4CAF50"/>
+            <stop offset="1" stop-color="#5AC8FA"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 54s-18-10-22-20c-3.8-9.4 1.7-18 10-19 5.6-0.7 9 2.6 12 6 3-3.4 6.4-6.7 12-5C52 16 58.9 25.8 55 35c-4 10-23 19-23 19z" fill="url(#g1)"/>
+      </svg>
+      <div class="app-title">
+        <div class="title">Health Companion</div>
+        <div class="tag">Your Everyday Health Guardian</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <button id="langBtn" class="icon-btn" aria-label="Language switch">EN</button>
+
+      <div class="mode-switcher" aria-hidden="false">
+        <label class="mode-label">Mode</label>
+        <select id="modeSelect" aria-label="Select app mode">
+          <option value="simple">Simple</option>
+          <option value="family">Family</option>
+          <option value="pro">Pro</option>
+        </select>
+      </div>
+
+      <button id="aiBtn" class="icon-btn" aria-label="Open AI assistant" title="Ask AI">
+        <!-- Microphone / assistant icon -->
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" role="main">
+    <!-- HOME / OVERVIEW -->
+    <section id="home" class="screen active" aria-labelledby="homeHeading">
+      <div class="hero">
+        <div class="hero-left">
+          <h1 id="homeHeading" class="display">Welcome back,</h1>
+          <div class="subtitle" id="healthStatusText">You're doing well today!</div>
+        </div>
+
+        <div class="hero-right">
+          <div id="healthRing" class="health-ring" role="img" aria-label="Health score: good">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" class="ring-bg"/>
+              <circle cx="60" cy="60" r="48" class="ring-progress" stroke-dasharray="301" stroke-dashoffset="30"/>
+              <text x="60" y="68" text-anchor="middle" class="ring-text" id="healthScore">92</text>
+            </svg>
+          </div>
+          <button id="askAI" class="ask-ai" title="Ask AI (voice)">
+            <span class="mic-glow" aria-hidden="true">🎤</span>
+            <span class="sr-only">Ask AI</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-actions" role="navigation" aria-label="Quick actions">
+        <button class="tile" data-target="meds">
+          <div class="tile-ico">💊</div>
+          <div class="tile-text">Medications</div>
+        </button>
+        <button class="tile" data-target="meals">
+          <div class="tile-ico">🍽</div>
+          <div class="tile-text">Meals</div>
+        </button>
+        <button class="tile" data-target="vitals">
+          <div class="tile-ico">❤️</div>
+          <div class="tile-text">Vitals</div>
+        </button>
+        <button class="tile danger" data-target="emergency">
+          <div class="tile-ico">🚨</div>
+          <div class="tile-text">Emergency</div>
+        </button>
+      </div>
+
+      <div class="recent-updates">
+        <h2 class="section-title">Recent Updates</h2>
+        <div class="scroll-cards" id="updatesRow" tabindex="0" aria-label="Recent updates">
+          <div class="update-card">Blood Pressure Stable</div>
+          <div class="update-card">Doctor Reviewed Report</div>
+          <div class="update-card">Medication Reminder: 9:00 AM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section id="assistant" class="screen" aria-labelledby="assistantHeading" hidden>
+      <div class="assistant-top">
+        <h2 id="assistantHeading">AI Assistant</h2>
+        <button id="doctorChatSwitch" class="small-btn" title="Switch to doctor chat">👨‍⚕️ Doctor Chat</button>
+      </div>
+
+      <div class="chat-area" id="chatArea" role="log" aria-live="polite">
+        <div class="msg ai">Hello! How can I help you today? 😊</div>
+      </div>
+
+      <div class="chat-controls">
+        <button id="voiceInputBtn" class="voice-btn" title="Start voice input">🎙 Start</button>
+        <input id="chatInput" type="text" placeholder="Type or speak a symptom..." aria-label="Type message"/>
+        <button id="sendBtn" class="send-btn" aria-label="Send">Send</button>
+      </div>
+    </section>
+
+    <!-- DOCTOR PORTAL -->
+    <section id="doctor" class="screen" aria-labelledby="doctorHeading" hidden>
+      <div class="doctor-header">
+        <div class="doc-profile">
+          <div class="avatar">👩‍⚕️</div>
+          <div class="doc-meta">
+            <div class="doc-name">Dr. Aisha Khan</div>
+            <div class="doc-spec">Cardiologist • ⭐ 4.8</div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="big-btn">Call</button>
+          <button class="big-btn outline">Video</button>
+        </div>
+      </div>
+
+      <div class="doctor-tabs">
+        <button class="tab active" data-tab="reports">Reports</button>
+        <button class="tab" data-tab="chat">Chat</button>
+        <button class="tab" data-tab="appointments">Appointments</button>
+        <button class="tab" data-tab="summaries">Summaries</button>
+      </div>
+
+      <div class="tab-content active" id="reports">
+        <h3>Trends</h3>
+        <canvas id="hrChart" class="chart" width="400" height="140" aria-label="Heart rate chart"></canvas>
+        <div class="trend-row">
+          <div class="trend">
+            <div class="stat">Sugar</div>
+            <div class="value up">↑ 6%</div>
+          </div>
+          <div class="trend">
+            <div class="stat">BP</div>
+            <div class="value stable">→ 0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="chatTab" hidden>
+        <div class="msg ai">Patient notes will appear here.</div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section id="emergency" class="screen" aria-labelledby="emergencyHeading" hidden>
+      <h2 id="emergencyHeading">Emergency</h2>
+      <div class="emergency-area">
+        <div class="sos-wrap">
+          <button id="sosBtn" class="sos-btn" aria-label="SOS">SOS</button>
+          <div id="sosPulse" class="pulse" aria-hidden="true"></div>
+        </div>
+
+        <div class="emergency-info">
+          <div class="loc">📍 <span id="currentLocation">Locating...</span></div>
+          <div class="contacts">
+            <button class="contact">Call: +92 300 0000000</button>
+            <button class="contact">Call: +92 300 1111111</button>
+          </div>
+          <div class="countdown" id="sosCountdown" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEALS / PHOTO ANALYZER -->
+    <section id="meals" class="screen" aria-labelledby="mealsHeading" hidden>
+      <h2 id="mealsHeading">Meal Analyzer</h2>
+      <div class="meal-controls">
+        <label for="mealPhoto" class="camera-btn" title="Take photo">📷 Take Photo
+          <input id="mealPhoto" type="file" accept="image/*" capture="environment" hidden>
+        </label>
+        <button id="analyzeBtn" class="big-btn">Analyze</button>
+      </div>
+
+      <div class="meal-result" id="mealResult" hidden>
+        <img id="mealPreview" alt="meal preview" />
+        <div class="nutrition-bars">
+          <div class="nut-row"><span>Carbs</span><div class="bar"><div class="fill" id="carbBar" style="width:70%"></div></div></div>
+          <div class="nut-row"><span>Protein</span><div class="bar"><div class="fill" id="protBar" style="width:20%"></div></div></div>
+          <div class="nut-row"><span>Fat</span><div class="bar"><div class="fill" id="fatBar" style="width:10%"></div></div></div>
+        </div>
+        <div class="ai-meal-text" id="mealAItxt">Your meal is high in carbs — suggest a 15-minute walk.</div>
+        <button id="addLogBtn" class="big-btn success">Add to Log</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="footer-nav" role="navigation" aria-label="Footer navigation">
+    <button class="nav-btn active" data-screen="home">🏠<span>Home</span></button>
+    <button class="nav-btn" data-screen="assistant">🤖<span>AI</span></button>
+    <button class="nav-btn" data-screen="doctor">👨‍⚕️<span>Doctor</span></button>
+    <button class="nav-btn" data-screen="reports">📈<span>Reports</span></button>
+    <button class="nav-btn" data-screen="settings">⚙️<span>Settings</span></button>
+  </nav>
+
+  <footer class="sr-only" aria-hidden="true">
+    Built with empathy • © Health Companion
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
